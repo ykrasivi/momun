@@ -149,62 +149,64 @@ img { max-width: 100%; }
 
 .plane {
   position: absolute;
-  width: 34px;
-  height: 34px;
-  fill: var(--giallo);
-  opacity: 0.55;
+  width: 84px;
+  height: 84px;
+  opacity: 0.8;
   transform-style: preserve-3d;
   will-change: transform;
+  filter: drop-shadow(0 8px 12px rgba(11, 20, 40, 0.4));
 }
 
 /* A: left to right, big sway and banking, flies "toward" the viewer */
-.plane-1 { top: 16%; animation: fly3dA 22s ease-in-out infinite; }
-.plane-2 { top: 44%; width: 24px; height: 24px; opacity: 0.4; animation: fly3dA 34s ease-in-out -12s infinite; }
+.plane-1 { top: 14%; animation: fly3dA 24s ease-in-out infinite; }
+.plane-2 { top: 46%; width: 52px; height: 52px; opacity: 0.55; animation: fly3dA 36s ease-in-out -14s infinite; }
+.plane-9 { top: 82%; width: 34px; height: 34px; opacity: 0.4; animation: fly3dA 42s ease-in-out -24s infinite; }
 
 /* B: right to left, rolls and sways, drifts away */
-.plane-3 { top: 62%; width: 22px; height: 22px; opacity: 0.35; animation: fly3dB 30s ease-in-out -20s infinite; }
-.plane-4 { top: 28%; width: 28px; height: 28px; opacity: 0.45; animation: fly3dB 26s ease-in-out -6s infinite; }
+.plane-3 { top: 64%; width: 64px; height: 64px; opacity: 0.7; animation: fly3dB 30s ease-in-out -20s infinite; }
+.plane-4 { top: 26%; width: 44px; height: 44px; opacity: 0.55; animation: fly3dB 26s ease-in-out -6s infinite; }
 
 /* C: left to right, climbing spiral feel with strong pitch */
-.plane-5 { top: 72%; width: 20px; height: 20px; opacity: 0.32; animation: fly3dC 32s ease-in-out -15s infinite; }
-.plane-6 { top: 50%; width: 16px; height: 16px; opacity: 0.26; animation: fly3dC 44s ease-in-out -28s infinite; }
+.plane-5 { top: 74%; width: 56px; height: 56px; opacity: 0.6; animation: fly3dC 32s ease-in-out -15s infinite; }
+.plane-6 { top: 52%; width: 38px; height: 38px; opacity: 0.45; animation: fly3dC 44s ease-in-out -28s infinite; }
 
-/* D: right to left, tiny and fast, deep in the background */
-.plane-7 { top: 10%; width: 14px; height: 14px; opacity: 0.22; animation: fly3dD 18s ease-in-out -3s infinite; }
+/* D: right to left, small and fast, deep in the background */
+.plane-7 { top: 8%; width: 30px; height: 30px; opacity: 0.35; animation: fly3dD 18s ease-in-out -3s infinite; }
+.plane-8 { top: 36%; width: 40px; height: 40px; opacity: 0.5; animation: fly3dD 24s ease-in-out -9s infinite; }
 
 /* Left to right: bobbing, banking left/right, growing (approaching) then shrinking */
 @keyframes fly3dA {
-  0%   { transform: translate3d(-10vw, 0, -200px) rotateZ(8deg) rotateY(-30deg) scale(0.7); opacity: 0.3; }
-  20%  { transform: translate3d(15vw, -20px, 0) rotateZ(-6deg) rotateY(15deg) scale(0.95); opacity: 0.55; }
-  40%  { transform: translate3d(38vw, 14px, 120px) rotateZ(10deg) rotateY(-20deg) scale(1.15); opacity: 0.7; }
-  60%  { transform: translate3d(58vw, -16px, 0) rotateZ(-8deg) rotateY(25deg) scale(0.9); opacity: 0.55; }
-  80%  { transform: translate3d(80vw, 8px, -150px) rotateZ(6deg) rotateY(-15deg) scale(0.75); opacity: 0.35; }
-  100% { transform: translate3d(110vw, 0, -200px) rotateZ(8deg) rotateY(-30deg) scale(0.7); opacity: 0.3; }
+  0%   { transform: translate3d(-12vw, 0, -200px) rotateZ(12deg) rotateY(-40deg) scale(0.6); opacity: 0.25; }
+  20%  { transform: translate3d(15vw, -28px, 0) rotateZ(-10deg) rotateY(20deg) scale(0.95); opacity: 0.7; }
+  40%  { transform: translate3d(38vw, 18px, 140px) rotateZ(14deg) rotateY(-25deg) scale(1.25); opacity: 0.9; }
+  60%  { transform: translate3d(58vw, -22px, 0) rotateZ(-12deg) rotateY(30deg) scale(0.9); opacity: 0.65; }
+  80%  { transform: translate3d(80vw, 12px, -150px) rotateZ(10deg) rotateY(-20deg) scale(0.7); opacity: 0.35; }
+  100% { transform: translate3d(112vw, 0, -200px) rotateZ(12deg) rotateY(-40deg) scale(0.6); opacity: 0.25; }
 }
 
 /* Right to left: mirrored 3D path */
 @keyframes fly3dB {
-  0%   { transform: translate3d(110vw, 0, -180px) rotateZ(176deg) rotateY(30deg) scale(0.7); opacity: 0.3; }
-  25%  { transform: translate3d(78vw, 16px, -60px) rotateZ(184deg) rotateY(-18deg) scale(0.85); opacity: 0.5; }
-  50%  { transform: translate3d(48vw, 30px, 100px) rotateZ(172deg) rotateY(22deg) scale(1.05); opacity: 0.6; }
-  75%  { transform: translate3d(20vw, 42px, -80px) rotateZ(186deg) rotateY(-25deg) scale(0.8); opacity: 0.4; }
-  100% { transform: translate3d(-10vw, 48px, -180px) rotateZ(176deg) rotateY(30deg) scale(0.7); opacity: 0.3; }
+  0%   { transform: translate3d(112vw, 0, -180px) rotateZ(168deg) rotateY(35deg) scale(0.6); opacity: 0.25; }
+  25%  { transform: translate3d(78vw, 20px, -60px) rotateZ(190deg) rotateY(-22deg) scale(0.9); opacity: 0.6; }
+  50%  { transform: translate3d(48vw, 34px, 120px) rotateZ(166deg) rotateY(28deg) scale(1.2); opacity: 0.85; }
+  75%  { transform: translate3d(20vw, 46px, -80px) rotateZ(192deg) rotateY(-30deg) scale(0.8); opacity: 0.45; }
+  100% { transform: translate3d(-12vw, 52px, -180px) rotateZ(168deg) rotateY(35deg) scale(0.6); opacity: 0.25; }
 }
 
 /* Left to right, climbing with pitch up/down and wobble */
 @keyframes fly3dC {
-  0%   { transform: translate3d(-10vw, 28px, -150px) rotateZ(4deg) rotateX(35deg) rotateY(-25deg) scale(0.65); opacity: 0.25; }
-  30%  { transform: translate3d(22vw, 6px, 0) rotateZ(-6deg) rotateX(-20deg) rotateY(20deg) scale(0.9); opacity: 0.5; }
-  55%  { transform: translate3d(52vw, -12px, 80px) rotateZ(8deg) rotateX(25deg) rotateY(-15deg) scale(1.05); opacity: 0.6; }
-  80%  { transform: translate3d(82vw, -22px, -60px) rotateZ(-4deg) rotateX(-30deg) rotateY(25deg) scale(0.8); opacity: 0.35; }
-  100% { transform: translate3d(110vw, -28px, -150px) rotateZ(4deg) rotateX(35deg) rotateY(-25deg) scale(0.65); opacity: 0.25; }
+  0%   { transform: translate3d(-12vw, 30px, -150px) rotateZ(8deg) rotateX(45deg) rotateY(-30deg) scale(0.55); opacity: 0.25; }
+  30%  { transform: translate3d(22vw, 8px, 0) rotateZ(-10deg) rotateX(-25deg) rotateY(25deg) scale(0.9); opacity: 0.6; }
+  55%  { transform: translate3d(52vw, -16px, 100px) rotateZ(12deg) rotateX(35deg) rotateY(-20deg) scale(1.15); opacity: 0.8; }
+  80%  { transform: translate3d(82vw, -26px, -60px) rotateZ(-8deg) rotateX(-40deg) rotateY(30deg) scale(0.75); opacity: 0.4; }
+  100% { transform: translate3d(112vw, -32px, -150px) rotateZ(8deg) rotateX(45deg) rotateY(-30deg) scale(0.55); opacity: 0.25; }
 }
 
 /* Right to left, small and fast, deep background with subtle roll */
 @keyframes fly3dD {
-  0%   { transform: translate3d(110vw, -8px, -250px) rotateZ(180deg) rotateY(20deg) scale(0.6); opacity: 0.2; }
-  50%  { transform: translate3d(50vw, 12px, -100px) rotateZ(186deg) rotateY(-20deg) scale(0.75); opacity: 0.35; }
-  100% { transform: translate3d(-10vw, -8px, -250px) rotateZ(180deg) rotateY(20deg) scale(0.6); opacity: 0.2; }
+  0%   { transform: translate3d(112vw, -10px, -250px) rotateZ(174deg) rotateY(25deg) scale(0.55); opacity: 0.2; }
+  50%  { transform: translate3d(50vw, 14px, -100px) rotateZ(192deg) rotateY(-25deg) scale(0.8); opacity: 0.4; }
+  100% { transform: translate3d(-12vw, -10px, -250px) rotateZ(174deg) rotateY(25deg) scale(0.55); opacity: 0.2; }
 }
 
 .hero-inner { position: relative; }

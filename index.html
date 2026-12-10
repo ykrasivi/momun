@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -51,13 +51,22 @@
     <section class="hero">
       <div class="hero-stars" aria-hidden="true"></div>
       <div class="hero-planes" aria-hidden="true">
-        <svg class="plane plane-1" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
-        <svg class="plane plane-2" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
-        <svg class="plane plane-3" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
-        <svg class="plane plane-4" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
-        <svg class="plane plane-5" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
-        <svg class="plane plane-6" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
-        <svg class="plane plane-7" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
+        <svg width="0" height="0" style="position:absolute">
+          <symbol id="plane-shape" viewBox="0 0 48 48">
+            <path d="M4 26 L44 6 L36 42 L27 31 L14 40 L20 28 Z" fill="#E2B84A"/>
+            <path d="M20 28 L44 6 L36 42 L27 31 Z" fill="#B8902E"/>
+            <path d="M4 26 L20 28 L14 40 Z" fill="#FAF7EF" opacity="0.25"/>
+          </symbol>
+        </svg>
+        <svg class="plane plane-1"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-2"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-3"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-4"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-5"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-6"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-7"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-8"><use href="#plane-shape"/></svg>
+        <svg class="plane plane-9"><use href="#plane-shape"/></svg>
       </div>
       <div class="container hero-inner">
         <div class="hero-crest-wrap">
@@ -264,6 +273,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
