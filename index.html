@@ -7,17 +7,17 @@
      Fonts: Cinzel (headlines), Cormorant Garamond (formal), Inter (body).
 
      EDITABLE SPOTS (search for "EDIT"):
-     1. EDIT DATE      - conference dates in hero and schedule
-     2. EDIT LINK      - registration link (Google Form) in nav, hero, register
-     3. EDIT CONTACT   - email and socials in footer
-     4. EDIT TOPIC     - committee topics in the committees grid
+     1. EDIT DATE      - conference dates in hero
+     2. EDIT CONTACT   - email and socials in footer
+     3. EDIT DOCS      - documents and research papers per committee
+                        (in the committee-modal data below and this file)
 ============================================================ -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MOMUN - Modena Model United Nations</title>
-  <meta name="description" content="MOMUN - the Model United Nations conference of the International School of Modena. Debate, diplomacy and leadership in the heart of Modena.">
+  <meta name="description" content="MOMUN - the Model United Nations conference of the International School of Modena. Committees, schedule and information for delegates.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,8 +42,6 @@
         <a href="#journey">The Journey</a>
         <a href="#schedule">Schedule</a>
         <a href="#faq">FAQ</a>
-        <!-- EDIT LINK: put the registration form URL here -->
-        <a class="btn btn-gold btn-sm" href="#register">Register</a>
       </nav>
     </div>
   </header>
@@ -52,6 +50,11 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-planes" aria-hidden="true">
+        <svg class="plane plane-1" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
+        <svg class="plane plane-2" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
+        <svg class="plane plane-3" viewBox="0 0 48 48"><path d="M6 24L44 8 34 40l-8-10-10 6 4-10z"/></svg>
+      </div>
       <div class="container hero-inner">
         <div class="hero-crest-wrap">
           <img src="assets/logo.png" alt="MOMUN crest" class="hero-crest">
@@ -67,11 +70,6 @@
         </p>
         <!-- EDIT DATE: conference dates -->
         <p class="hero-date">Spring 2026 - Modena, Italy</p>
-        <div class="hero-actions">
-          <!-- EDIT LINK -->
-          <a class="btn btn-gold" href="#register">Become a Delegate</a>
-          <a class="btn btn-outline" href="#committees">See the Committees</a>
-        </div>
       </div>
       <div class="hero-scroll" aria-hidden="true">scroll</div>
     </section>
@@ -80,43 +78,33 @@
     <section class="stats">
       <div class="container stats-grid">
         <div class="stat"><span class="stat-num" data-count="200">0</span><span class="stat-label">Delegates</span></div>
-        <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">Committees</span></div>
-        <div class="stat"><span class="stat-num" data-count="48">0</span><span class="stat-label">Hours of debate</span></div>
-        <div class="stat"><span class="stat-num" data-count="1">0</span><span class="stat-label">Unforgettable weekend</span></div>
+        <div class="stat"><span class="stat-num" data-count="3">0</span><span class="stat-label">Committees</span></div>
+        <div class="stat"><span class="stat-num" data-count="2">0</span><span class="stat-label">Days</span></div>
+        <div class="stat"><span class="stat-num" data-count="1">0</span><span class="stat-label">MOMUN</span></div>
       </div>
     </section>
 
     <!-- ABOUT -->
     <section class="section" id="about">
-      <div class="container">
+      <div class="container container-narrow">
         <p class="kicker">About the conference</p>
         <h2 class="section-title">What is MOMUN?</h2>
         <div class="rule-gold" aria-hidden="true"></div>
-        <div class="about-grid">
-          <div>
-            <p>
-              Model United Nations is a simulation of the United Nations,
-              where each participant represents a country and defends its
-              position on real global issues. You will argue, negotiate,
-              write resolutions and learn to find common ground with people
-              who see the world differently.
-            </p>
-            <p>
-              MOMUN is the MUN conference of the International School of
-              Modena. For one weekend our classrooms turn into committee
-              rooms, and students into ambassadors. No prior experience
-              required - only curiosity and a willingness to speak.
-            </p>
-          </div>
-          <div class="about-card">
-            <h3 class="card-title">Why take part</h3>
-            <ul class="check-list">
-              <li>Public speaking without fear - the room is on your side</li>
-              <li>Real research skills: position papers and resolutions</li>
-              <li>Friends from other schools and countries</li>
-              <li>A certificate that looks good anywhere</li>
-            </ul>
-          </div>
+        <div class="about-text">
+          <p>
+            Model United Nations is a simulation of the United Nations,
+            where each participant represents a country and defends its
+            position on real global issues. You will argue, negotiate,
+            write resolutions and learn to find common ground with people
+            who see the world differently.
+          </p>
+          <p>
+            MOMUN is the MUN conference of the International School of
+            Modena. For one weekend our classrooms turn into committee
+            rooms, and students into ambassadors. This page holds everything
+            a delegate needs before the conference: committees, documents,
+            schedule and rules.
+          </p>
         </div>
       </div>
     </section>
@@ -125,99 +113,85 @@
     <section class="section section-ivory" id="committees">
       <div class="container">
         <p class="kicker">Committees</p>
-        <h2 class="section-title">Choose your battlefield</h2>
+        <h2 class="section-title">Committees</h2>
         <div class="rule-gold" aria-hidden="true"></div>
+        <p class="committees-hint">Click a committee to see its topic and documents.</p>
         <div class="committees-grid">
 
-          <article class="committee">
+          <button class="committee" type="button" data-committee="sc">
             <div class="committee-badge">SC</div>
             <h3>Security Council</h3>
-            <!-- EDIT TOPIC -->
             <p class="committee-topic">Topic: announced soon</p>
             <p class="committee-text">The UN's sharpest room. Crisis, vetoes and resolutions that actually matter.</p>
-            <p class="committee-meta">Advanced - 15 delegates</p>
-          </article>
+            <p class="committee-open">Topic and documents</p>
+          </button>
 
-          <article class="committee">
-            <div class="committee-badge">WHO</div>
-            <h3>World Health Organization</h3>
-            <!-- EDIT TOPIC -->
+          <button class="committee" type="button" data-committee="disec">
+            <div class="committee-badge">DISEC</div>
+            <h3>DISEC</h3>
             <p class="committee-topic">Topic: announced soon</p>
-            <p class="committee-text">Global health policy: pandemics, access to medicine and the politics of care.</p>
-            <p class="committee-meta">All levels</p>
-          </article>
+            <p class="committee-text">Disarmament and International Security Committee - weapons, conflicts and keeping the peace.</p>
+            <p class="committee-open">Topic and documents</p>
+          </button>
 
-          <article class="committee">
+          <button class="committee" type="button" data-committee="hrc">
             <div class="committee-badge">HRC</div>
             <h3>Human Rights Council</h3>
-            <!-- EDIT TOPIC -->
             <p class="committee-topic">Topic: announced soon</p>
             <p class="committee-text">Where law meets morality. Defend rights - and learn how hard that really is.</p>
-            <p class="committee-meta">All levels</p>
-          </article>
-
-          <article class="committee">
-            <div class="committee-badge">UNI</div>
-            <h3>UNICEF</h3>
-            <!-- EDIT TOPIC -->
-            <p class="committee-topic">Topic: announced soon</p>
-            <p class="committee-text">Children's rights, education and protection in a world that keeps changing.</p>
-            <p class="committee-meta">Beginner friendly</p>
-          </article>
-
-          <article class="committee">
-            <div class="committee-badge">ECO</div>
-            <h3>ECOSOC</h3>
-            <!-- EDIT TOPIC -->
-            <p class="committee-topic">Topic: announced soon</p>
-            <p class="committee-text">Economics and development: money, inequality and the price of progress.</p>
-            <p class="committee-meta">All levels</p>
-          </article>
-
-          <article class="committee">
-            <div class="committee-badge">HCC</div>
-            <h3>Historical Crisis Committee</h3>
-            <!-- EDIT TOPIC -->
-            <p class="committee-topic">Topic: announced soon</p>
-            <p class="committee-text">Rewrite history - fast, unpredictable and the most fun room in the building.</p>
-            <p class="committee-meta">Advanced</p>
-          </article>
+            <p class="committee-open">Topic and documents</p>
+          </button>
 
         </div>
+        <p class="committees-note">More committees will be announced.</p>
       </div>
     </section>
+
+    <!-- Committee modal -->
+    <div class="modal" id="committee-modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" data-close aria-label="Close">x</button>
+        <div class="modal-badge" id="modal-badge">SC</div>
+        <h3 class="modal-title" id="modal-title">Security Council</h3>
+        <div class="modal-block">
+          <h4>Topic</h4>
+          <p id="modal-topic">Announced soon.</p>
+        </div>
+        <div class="modal-block">
+          <h4>Documents and research papers</h4>
+          <!-- EDIT DOCS: links to committee documents will go here -->
+          <p id="modal-docs">Will be published here before the conference.</p>
+        </div>
+      </div>
+    </div>
 
     <!-- JOURNEY -->
     <section class="section" id="journey">
       <div class="container">
         <p class="kicker">The journey</p>
-        <h2 class="section-title">From application to award</h2>
+        <h2 class="section-title">How the conference works</h2>
         <div class="rule-gold" aria-hidden="true"></div>
         <ol class="journey">
           <li class="journey-step">
             <span class="journey-num">1</span>
-            <h3>Register</h3>
-            <p>Fill in the form, pick your committees and tell us which countries you dream of representing.</p>
-          </li>
-          <li class="journey-step">
-            <span class="journey-num">2</span>
             <h3>Get your country</h3>
             <p>Allocations arrive by email. Start researching: what does your country actually believe?</p>
           </li>
           <li class="journey-step">
-            <span class="journey-num">3</span>
+            <span class="journey-num">2</span>
             <h3>Write a position paper</h3>
             <p>One page on your country's stance. It is your ticket to the best debates - and to awards.</p>
           </li>
           <li class="journey-step">
-            <span class="journey-num">4</span>
+            <span class="journey-num">3</span>
             <h3>Debate</h3>
             <p>Two days of speeches, caucuses and resolutions. Chairs help everyone get heard.</p>
           </li>
           <li class="journey-step">
-            <span class="journey-num">5</span>
+            <span class="journey-num">4</span>
             <h3>Closing ceremony</h3>
-            <p>Best delegates, best delegations and the traditional gavel ceremony. Then we all hug.</p>
+            <p>Best delegates, best delegations and the traditional gavel ceremony.</p>
           </li>
         </ol>
       </div>
@@ -225,34 +199,12 @@
 
     <!-- SCHEDULE -->
     <section class="section section-navy" id="schedule">
-      <div class="container">
+      <div class="container container-narrow">
         <p class="kicker kicker-gold">Schedule</p>
-        <h2 class="section-title section-title-light">Two days in Modena</h2>
+        <h2 class="section-title section-title-light">Schedule</h2>
         <div class="rule-gold" aria-hidden="true"></div>
-        <!-- EDIT DATE: adjust days and times -->
-        <div class="schedule-grid">
-          <div class="schedule-day">
-            <h3>Day 1 - Saturday</h3>
-            <ul class="schedule-list">
-              <li><span class="time">09:00</span>Registration and opening ceremony</li>
-              <li><span class="time">10:30</span>Committee session I</li>
-              <li><span class="time">13:00</span>Lunch</li>
-              <li><span class="time">14:00</span>Committee session II</li>
-              <li><span class="time">17:00</span>Guest lecture: diplomacy today</li>
-              <li><span class="time">18:00</span>Social evening</li>
-            </ul>
-          </div>
-          <div class="schedule-day">
-            <h3>Day 2 - Sunday</h3>
-            <ul class="schedule-list">
-              <li><span class="time">09:30</span>Committee session III</li>
-              <li><span class="time">12:30</span>Lunch</li>
-              <li><span class="time">13:30</span>Final session and voting on resolutions</li>
-              <li><span class="time">16:00</span>Closing ceremony and awards</li>
-            </ul>
-          </div>
-        </div>
-        <p class="schedule-note">Full schedule will be sent to registered delegates together with country allocations.</p>
+        <p class="schedule-tbd">Announced soon.</p>
+        <p class="schedule-note">The full schedule will be published here and sent to delegates.</p>
       </div>
     </section>
 
@@ -265,39 +217,17 @@
         <div class="accordion">
           <details>
             <summary>I have never done MUN before. Can I still come?</summary>
-            <p>Yes. Every committee has beginner-friendly chairs who explain the rules of procedure in the first session. UNICEF is the gentlest place to start.</p>
+            <p>Yes. Every committee has chairs who explain the rules of procedure in the first session.</p>
           </details>
           <details>
             <summary>What language is the conference in?</summary>
             <p>All committee work is in English. If your English is not perfect yet - good. That is exactly what practice is for.</p>
           </details>
           <details>
-            <summary>Is there a participation fee?</summary>
-            <p>The fee and payment details are sent after registration. It covers materials, lunch and coffee breaks for both days.</p>
-          </details>
-          <details>
             <summary>What should I wear?</summary>
-            <p>Western business attire on committee days - delegates dress like diplomats. Casual is fine for the social evening.</p>
-          </details>
-          <details>
-            <summary>Can I come with my class or MUN club?</summary>
-            <p>Yes. Schools and clubs register as delegations - mention your group in the registration form and we will try to seat you together.</p>
+            <p>Strictly a suit. Delegates dress like diplomats - otherwise you will not be allowed into the conference.</p>
           </details>
         </div>
-      </div>
-    </section>
-
-    <!-- REGISTER -->
-    <section class="register" id="register">
-      <div class="container register-inner">
-        <img src="assets/logo.png" alt="" class="register-crest">
-        <h2 class="register-title">The gavel is waiting</h2>
-        <p class="register-text">
-          Registration takes five minutes. The memories take longer to fade.
-        </p>
-        <!-- EDIT LINK: registration form URL -->
-        <a class="btn btn-gold btn-lg" href="https://example.com/momun-registration" target="_blank" rel="noopener">Register now</a>
-        <p class="register-small">Deadlines and fees are confirmed by email after registration.</p>
       </div>
     </section>
   </main>
@@ -321,7 +251,6 @@
         <!-- EDIT CONTACT -->
         <a href="mailto:momun@example.com">momun@example.com</a>
         <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
-        <a href="#register">Register</a>
       </div>
     </div>
     <div class="footer-bottom">
